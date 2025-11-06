@@ -1,0 +1,157 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Linktree — Profil</title>
+  <meta name="description" content="Simple Linktree clone: tautan cepat ke sosial & portofolio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1724;
+      --muted:#94a3b8;
+      --accent:#06b6d4; /* teal */
+      --radius:14px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;color:#e6eef8;background:linear-gradient(180deg,#021026,#071428);display:flex;align-items:center;justify-content:center}
+    a{color:inherit}.card{width:360px;max-width:92vw;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:20px;padding:26px;border:1px solid rgba(255,255,255,0.04);text-align:center}
+.avatar{width:96px;height:96px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:28px}
+h1{margin:6px 0 0;font-size:20px}
+.handle{color:var(--muted);font-size:13px;margin-bottom:12px}
+p.bio{font-size:14px;color:var(--muted);margin:0 0 16px}
+
+.links{display:flex;flex-direction:column;gap:10px}
+.link{display:block;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);text-decoration:none;font-weight:600}
+.link.small{padding:8px;border-radius:10px;font-size:13px}
+
+.socials{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.socials a{width:40px;height:40px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)}
+
+.meta{margin-top:14px;color:var(--muted);font-size:13px}
+.actions{display:flex;gap:8px;margin-top:12px;justify-content:center}
+.btn{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#7c3aed);color:white;border:none}
+
+/* small */
+@media (max-width:420px){.card{padding:18px}}
+
+/* light theme */
+.light{--bg:#f7fbff;--card:#ffffff;--muted:#42555f;--accent:#0ea5a4;color-scheme:light}
+.light body{background:var(--bg)}
+
+  </style>
+</head>
+<body>
+  <div class="card" id="app" role="region" aria-label="Profil tautan">
+    <div class="avatar" id="avatar">JS</div>
+    <h1 id="name">Joko Santoso</h1>
+    <div class="handle" id="handle">@jokosantoso</div>
+    <p class="bio" id="bio">Designer • Developer • Membuat hal yang berguna. Klik tautan di bawah untuk terhubung.</p><div class="links" id="links">
+  <!-- links rendered by JS -->
+</div>
+
+<div class="socials" id="socials">
+  <!-- social icons -->
+</div>
+
+<div class="actions">
+  <button class="btn" id="copyBtn" title="Salin link profil">Salin tautan</button>
+  <button class="btn primary" id="themeBtn" aria-pressed="false" title="Ganti tema">🌓</button>
+</div>
+
+<div class="meta">Dibuat dengan • Linktree-style demo</div>
+
+  </div>  <script>
+    // Data — ganti dengan data kamu
+    const profile = {
+      name: 'Joko Santoso',
+      handle: '@jokosantoso',
+      bio: 'Designer • Developer • Membuat hal yang berguna.',
+      avatarText: 'JS',
+      links: [
+        {title: 'Portofolio', url: 'https://contoh.com/portfolio'},
+        {title: 'Blog — Artikel Terbaru', url: 'https://contoh.com/blog'},
+        {title: 'CV (PDF)', url: 'https://contoh.com/cv.pdf'},
+        {title: 'Produk Saya', url: 'https://contoh.com/shop'},
+      ],
+      social: [
+        {title: 'Twitter', url: 'https://twitter.com', emoji: 't'},
+        {title: 'Instagram', url: 'https://instagram.com', emoji: 'i'},
+        {title: 'LinkedIn', url: 'https://linkedin.com', emoji: 'in'},
+      ]
+    };
+
+    // render
+    document.getElementById('name').textContent = profile.name;
+    document.getElementById('handle').textContent = profile.handle;
+    document.getElementById('bio').textContent = profile.bio;
+    document.getElementById('avatar').textContent = profile.avatarText;
+
+    const linksEl = document.getElementById('links');
+    profile.links.forEach(l=>{
+      const a = document.createElement('a');
+      a.className = 'link';
+      a.href = l.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = l.title;
+      linksEl.appendChild(a);
+    });
+
+    const socialsEl = document.getElementById('socials');
+    profile.social.forEach(s=>{
+      const a = document.createElement('a');
+      a.href = s.url; a.target = '_blank'; a.rel='noopener noreferrer';
+      a.title = s.title;
+      a.textContent = s.emoji;
+      socialsEl.appendChild(a);
+    });
+
+    // copy profile url (demo uses current location)
+    const copyBtn = document.getElementById('copyBtn');
+    copyBtn.addEventListener('click', async ()=>{
+      try{
+        const url = location.href;
+        await navigator.clipboard.writeText(url);
+        copyBtn.textContent = 'Tersalin!';
+        setTimeout(()=> copyBtn.textContent = 'Salin tautan',1500);
+      }catch(e){
+        alert('Tidak dapat menyalin. Coba salin manual.');
+      }
+    });
+
+    // theme toggle
+    const themeBtn = document.getElementById('themeBtn');
+    function applyTheme(theme){
+      if(theme === 'light') document.documentElement.classList.add('light');
+      else document.documentElement.classList.remove('light');
+      themeBtn.setAttribute('aria-pressed', theme === 'light');
+    }
+    (function(){
+      const saved = localStorage.getItem('lt-theme') || 'dark';
+      applyTheme(saved);
+    })();
+    themeBtn.addEventListener('click', ()=>{
+      const isLight = document.documentElement.classList.toggle('light');
+      localStorage.setItem('lt-theme', isLight ? 'light' : 'dark');
+      themeBtn.setAttribute('aria-pressed', isLight);
+    });
+
+    // small analytics: count clicks per link (local only)
+    linksEl.addEventListener('click', (e)=>{
+      const a = e.target.closest('a');
+      if(!a) return;
+      const key = 'lt-click-' + a.textContent;
+      const n = Number(localStorage.getItem(key) || 0) + 1;
+      localStorage.setItem(key, n);
+    });
+
+    // progressive enhancement: add rel=me for identity (if using IndieAuth/website verification)
+  </script></body>
+</html>
